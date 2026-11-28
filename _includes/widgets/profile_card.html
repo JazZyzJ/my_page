@@ -2,38 +2,36 @@
     <div class="profile-intro">
         <div class="profile-heading">
             <h1 id="profile-name">{{ site.data.profile.primary_name }} <span lang="zh">{{ site.data.profile.secondary_name }}</span></h1>
+            <div class="profile-links" aria-label="Contact and academic profiles">
+                <a href="mailto:{{ site.data.profile.email | encode_email }}" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                {% if site.data.profile.gscholar %}
+                {% if site.data.profile.gscholar contains 'scholar.google' %}
+                {% assign scholar_url = site.data.profile.gscholar %}
+                {% else %}
+                {% assign scholar_url = 'https://scholar.google.com/citations?user=' | append: site.data.profile.gscholar %}
+                {% endif %}
+                <a href="{{ scholar_url }}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+                {% endif %}
+                {% if site.data.profile.github %}
+                <a href="https://github.com/{{ site.data.profile.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                {% endif %}
+                {% if site.data.profile.twitter %}
+                <a href="https://twitter.com/{{ site.data.profile.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" title="X / Twitter"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                {% endif %}
+                {% if site.data.profile.cv_link %}
+                <a href="{{ site.data.profile.cv_link | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="CV" title="CV"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></a>
+                {% endif %}
+            </div>
         </div>
         {% if site.data.profile.portrait_url %}
-        <img class="profile-portrait" src="{{ site.data.profile.portrait_url | relative_url }}" alt="{{ site.data.profile.primary_name }}" width="180" height="216">
+        <a class="profile-portrait" href="{{ site.data.profile.portrait_full_url | default: site.data.profile.portrait_url | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View full portrait of {{ site.data.profile.primary_name }}">
+            <img src="{{ site.data.profile.portrait_url | relative_url }}" alt="{{ site.data.profile.primary_name }}" width="568" height="710">
+        </a>
         {% endif %}
         <div class="profile-bio">{{ site.data.profile.short_bio }}</div>
-        <div class="profile-links" aria-label="Contact and academic profiles">
-            <a href="mailto:{{ site.data.profile.email | encode_email }}" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
-            {% if site.data.profile.gscholar %}
-            {% if site.data.profile.gscholar contains 'scholar.google' %}
-            {% assign scholar_url = site.data.profile.gscholar %}
-            {% else %}
-            {% assign scholar_url = 'https://scholar.google.com/citations?user=' | append: site.data.profile.gscholar %}
-            {% endif %}
-            <a href="{{ scholar_url }}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
-            {% endif %}
-            {% if site.data.profile.github %}
-            <a href="https://github.com/{{ site.data.profile.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-            {% endif %}
-            {% if site.data.profile.twitter %}
-            <a href="https://twitter.com/{{ site.data.profile.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" title="X / Twitter"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-            {% endif %}
-            {% if site.data.profile.cv_link %}
-            <a href="{{ site.data.profile.cv_link | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="CV" title="CV"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></a>
-            {% endif %}
-        </div>
+
     </div>
 </section>
-<section class="research-section" aria-labelledby="research-heading">
-    <h2 id="research-heading">Research interests</h2>
-    <ul class="research-interests">
-        {% for interest in site.data.profile.research_interests %}
-        <li><strong>{{ interest.name }}.</strong> {{ interest.description }}</li>
-        {% endfor %}
-    </ul>
-</section>
+{% if site.data.profile.research_statement %}
+<p class="research-statement">{{ site.data.profile.research_statement }}</p>
+{% endif %}
