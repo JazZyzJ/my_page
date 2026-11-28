@@ -22,7 +22,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-.container-lg { max-width: 49rem; padding-left: 2rem; padding-right: 2rem; }
+.container-lg { max-width: 47rem; padding-left: 2rem; padding-right: 2rem; }
 a { color: var(--link); text-decoration: none; }
 a:hover { color: #185c94; text-decoration: underline; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 0.25rem; border-radius: 2px; }
